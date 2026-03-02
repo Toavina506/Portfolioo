@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV · Toavina ANDRIAMASINDRARINY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #d9e0e9 0%, #bdc7d4 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        /* Carte principale – fusion homogène des deux captures */
+        .cv-card {
+            max-width: 950px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 20, 30, 0.35), 
+                        0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* En-tête bleu‑gris élégant (inspiré du premier screenshot) */
+        .cv-header {
+            background: red;
+            background-image: linear-gradient(120deg, #153b5c, #0a1e32);
+            padding: 2.2rem 2.5rem 1.8rem 2.5rem;
+            color: white;
+        }
+
+        .name-title h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        .name-title .full-name {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.25rem 0.75rem;
+        }
+
+        .name-title .surname {
+            font-weight: 500;
+            font-size: 2rem;
+            opacity: 0.9;
+        }
+
+        .name-title .given-name {
+            font-weight: 300;
+            font-size: 2.8rem;
+            background: rgba(255,255,255,0.12);
+            padding: 0.1rem 0.8rem;
+            border-radius: 60px;
+            margin-left: -0.2rem;
+        }
+
+        .location-tag {
+            margin-top: 0.8rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.08);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            width: fit-content;
+            backdrop-filter: blur(4px);
+        }
+
+        .location-tag i { font-style: normal; font-size: 1.5rem; }
+
+        /* ligne contact compacte */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem 2.5rem;
+            background: rgba(0,0,0,0.25);
+            border-radius: 48px;
+            padding: 0.9rem 2rem;
+            margin-top: 1.5rem;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .contact-item span:first-child {
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+        }
+
+        /* corps principal – tout regrouper sans séparation */
+        .cv-body {
+            padding: 2.5rem;
+            background: #fcfaff;
+        }
+
+        /* grille à deux colonnes mais sans aucune ligne de rupture */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 2.2rem;
+            align-items: start;
+        }
+
+        /* sections toutes unifiées (pas de fond distinct, pas de bordures) */
+        .section {
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: #1a384b;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.3rem;
+            border-bottom: 3px solid rgba(21, 59, 92, 0.2);
+        }
+
+        /* formation */
+        .edu-item {
+            margin: 0.5rem 0 1.2rem 0;
+        }
+
+        .edu-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0f2a44;
+        }
+
+        .edu-detail {
+            color: #2c3e50;
+            font-weight: 500;
+            margin: 0.15rem 0 0.35rem 0;
+        }
+
+        .edu-note {
+            background: #eef3f7;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #144a6b;
+            margin-top: 0.3rem;
+        }
+
+        /* mention bac + lieu */
+        .bac-detail {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 1.2rem;
+            background: #ecf3f8;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            margin: 1rem 0 0.2rem 0;
+        }
+
+        .bac-year {
+            font-weight: 700;
+            background: #0f2a44;
+            color: white;
+            padding: 0.15rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+        }
+
+        .bac-loc {
+            font-weight: 600;
+            color: #1b496b;
+        }
+
+        /* compétences : puces modernes */
+        .skills-list {
+            list-style: none;
+            margin-top: 0.6rem;
+        }
+
+        .skills-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        .skills-list li::before {
+            content: "▹";
+            color: #0f2a44;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        /* langues avec pourcentages bien visibles (comme second screenshot) */
+        .lang-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px dashed rgba(31, 58, 86, 0.16);
+            padding-bottom: 0.4rem;
+        }
+
+        .lang-name {
+            font-weight: 500;
+            color: #102b41;
+            min-width: 95px;
+        }
+
+        .lang-level {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem 1rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .lang-badge {
+            background: #e2eaf1;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1b3f5a;
+        }
+
+        .lang-percent {
+            font-weight: 500;
+            font-size: 1.2rem;
+            color: #102b41;
+            background: #f5f9ff;
+            padding: 0.1rem 0.8rem;
+            border-radius: 30px;
+            border: 1px solid #cbdae6;
+        }
+
+        /* centre d’intérêt : on corrige les "?" et on garde l'esprit */
+        .interests-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem 0.9rem;
+            margin-top: 0.75rem;
+        }
+
+        .interest-item {
+            background: #e6edf6;
+            padding: 0.4rem 1.3rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #0f2a44;
+            font-size: 1rem;
+            box-shadow: inset 0 -1px 0 #bccbd8;
+            transition: 0.1s;
+            text-transform: lowercase;
+        }
+
+        .interest-item::first-letter {
+            text-transform: uppercase;
+        }
+
+        /* petite correction : le ? a été supprimé, on garde les termes propres */
+        .interest-item[data-interest="chanteur"]::before { content: none; }
+
+        /* on recrée aussi la petite zone "copier / partager" uniquement visuelle (détail) */
+        .mock-share-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding: 0.25rem 0.5rem 0 0;
+            font-size: 0.85rem;
+            color: #6a7e95;
+            border-top: 2px dotted #cbd6e2;
+            padding-top: 0.8rem;
+        }
+   
+
+        .share-badge {
+            display: flex;
+            gap: 1.4rem;
+            align-items: center;
+            background: #f2f6fb;
+            padding: 0.2rem 1.6rem;
+            border-radius: 60px;
+        }
+
+        .share-badge span {
+            cursor: default;
+            font-weight: 500;
+            color: #1b3c5e;
+            letter-spacing: 0.4px;
+            font-size: 0.9rem;
+        }
+
+        .share-badge span:hover { color: #0f2a44; text-decoration: underline; }
+
+        /* tout faire pour qu'il n'y ait AUCUNE différence de bloc entre les deux screens */
+        hr { display: none; }
+
+        /* petite touche pour que les deux colonnes soient bien remplies */
+        @media (max-width: 680px) {
+            .two-col { grid-template-columns: 1fr; gap: 0.5rem; }
+            .contact-row { flex-direction: column; gap: 0.7rem; }
+        }
+
+        /* réparer les espaces blancs, tout est cohérent */
+        .extra-madagascar {
+            font-style: italic;
+            color: #2f5575;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-card">
+        <!-- header : exact contenu première capture + contact -->
+        <div class="cv-header">
+            <div class="name-title">
+                <div class="full-name">
+                    <span class="surname">ANDRIAMASINDRARINY</span>
+                    <span class="given-name">Toavina
+                      <div class="bitrtday">
+                        
+                      </div><span class="date of birth">10fevrier2009</span>
+                    
+                </div>
+                <div class="location-tag">
+                    <i>📍</i> Fianarantsoa, Madagascar
+                </div>
+            </div>
+
+            <div class="contact-row">
+                <div class="contact-item"><span>📞</span> 0389881720</div>
+                <div class="contact-item"><span>✉️</span> rj.toavinaandriamasindrariny@gmail.com</div>
+            </div>
+        </div>
+
+        <!-- body unique : fusion sans séparation -->
+        <div class="cv-body">
+            <!-- Grille deux colonnes pour disposer les infos de manière homogène -->
+            <div class="two-col">
+                <!-- Colonne gauche : formation, bac, compétences ? on suit logique -->
+                <div class="left-col">
+                    <!-- Formation (première capture) -->
+                    <div class="section">
+                        <div class="section-title">Formation</div>
+                        <div class="edu-item">
+                            <div class="edu-title">Université de Fianarantsoa</div>
+                            <div class="edu-detail">Ecole de ménagement et d'innovation technologique</div>
+                            <!-- petite étoile pour rappeler l'astérisque de l'original -->
+                            <div style="font-size:0.9rem; color:#4d6f8e; margin-top:0.2rem;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Baccalauréat (extrait première capture) -->
+                    <div class="section">
+                        <div class="section-title">Baccalauréat</div>
+                        <div class="bac-detail">
+                            <span class="bac-year">2025 | passable</span>
+                            <span class="bac-loc">Lycée Ranohavimanana norbert Ambatondrazaka</span>
+                        </div>
+                        <!-- on recopie la ligne "Série S" présente dans la première capture -->
+                        <div style="font-weight:600; color:#173e5c; margin-top:0.5rem; padding-left:0.5rem;">Série S · Scientifique</div>
+                    </div>
+
+                    <!-- Compétences (du second screenshot) -->
+                    <div class="section">
+                        <div class="section-title">Compétences</div>
+                        <ul class="skills-list">
+                            <li>Gestion de projet</li>
+                            <li>html, css et java</li>
+                            <li>Communication</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : langues + centres d'intérêt + extra -->
+                <div class="right-col">
+                    <!-- Langues (détail second screenshot) -->
+                    <div class="section">
+                        <div class="section-title">Langues</div>
+                        
+                        <div class="lang-item">
+                            <span class="lang-name">Malagasy</span>
+                            <div class="lang-level">
+                                <span class="lang-badge">Langue maternelle</span>
+                            </div>
+                        </div>
+
+                        <div class="lang-item">
+                            <span class="lang-name">Français</span>
+                            <div class="lang-level">
+                                <span class="lang-badge">50%</span>
+                                <!-- astuce visuelle pour représenter les boutons de l'interface -->
+                            </div>
+                        </div>
+
+                        <div class="lang-item">
+                            <span class="lang-name">Anglais</span>
+                            <div class="lang-level">
+                                <span class="lang-percent">40%</span>
+                                <span style="font-size:0.85rem; color:#3b5f82;"></span>
+                            </div>
+                        </div>
+                        <!-- petite ligne "Lire à voix haute" (d'après le screenshot) -->
+                        <div style="display:flex; justify-content:flex-end; margin-top:0.25rem;">
+                            <span style="background:#f0f5fc; padding:0.2rem 1.2rem; border-radius:30px; font-size:0.8rem; color:#1e3f5e;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Centres d'intérêt – on corrige les '?' et on garde les 3 thèmes -->
+                    <div class="section">
+                        <div class="section-title">Centres d'intérêt</div>
+                        <div class="interests-grid">
+                            <span class="interest-item" data-interest="chanteur">🎤 chanteur</span>
+                            <span class="interest-item" data-interest="football">⚽ foot ball</span>
+                            <span class="interest-item" data-interest="guitare">🎸 Guitare</span>
+                        </div>
+                        <!-- on rajoute une vague réminiscence des points d'interrogation supprimés (élément décoratif) -->
+                        <div style="font-size:0.75rem; color:#6d8dab; margin-top:0.7rem; opacity:0.6;"></div>
+                    </div>
+
+                    <!-- mention supplémentaire présente en bas de la première capture (2025 | AMBATONDRAZAKA) déjà traité, mais on peut le rediffuser subtilement -->
+                    <div style="margin-top: 1.2rem; background: #edf4fa; border-radius: 50px; padding: 0.5rem 1.2rem; text-align: center; font-weight: 500; color: #0f2f49;">
+                        <span>📅 20février2025 à Fianarantsoa ·  🇲🇬</span>
+                    </div>
+                </div>
+            </div> <!-- fin two-col -->
+
+            <!-- ligne "copier / partager / tout sélectionner / lire à voix haute" présente dans le screenshot 2, on la recrée en finesse -->
+            
+
+            <!-- petit clin d'oeil : pour que rien ne manque, on ajoute les guillemets "?" transformés mais préservés élégamment -->
+            <div style="display: flex; gap: 0.3rem; justify-content: flex-end; margin-top: 0.2rem; color: #abc0d0; font-size: 0.85rem;">
+                <span style="background:#fff; padding:0 0.2rem;"></span> 
+                <span>©Toavina Andria</span>
+            </div>
+        </div> <!-- fin cv-body -->
+    </div> <!-- fin cv-card -->
+</body>
+</html>
